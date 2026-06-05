@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronUp, ChevronDown, ChevronLeft, Trophy, Play, Pause, GripVertical } from 'lucide-react';
 import { cn } from '../../lib/utils';
@@ -64,6 +65,8 @@ export const SongRankingSystem = ({
   initialSongs = defaultSongs,
   onBack
 }: SongRankingSystemProps) => {
+  const navigate = useNavigate();
+  const handleBack = onBack ?? (() => navigate('/'));
   const [songs, setSongs] = useState<Song[]>(() => loadSavedOrder(initialSongs));
   const [previewUrls] = useState<Map<string, string>>(() => {
     const map = new Map<string, string>();
@@ -196,21 +199,19 @@ export const SongRankingSystem = ({
       <div className="max-w-[1800px] mx-auto">
         {/* Header */}
         <div className="mb-6 flex items-center gap-3">
-          {onBack && (
-            <button
-              onClick={onBack}
-              className={cn(
-                'w-9 h-9 rounded-full flex items-center justify-center',
-                'bg-gradient-to-br from-[#1a1a1a] to-[#0f0f0f]',
-                'border border-white/10 hover:border-white/20',
-                'text-white transition-all duration-300',
-                'hover:shadow-lg hover:shadow-orange-500/20',
-                'hover:scale-110 active:scale-95'
-              )}
-            >
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-          )}
+          <button
+            onClick={handleBack}
+            className={cn(
+              'w-9 h-9 rounded-full flex items-center justify-center',
+              'bg-gradient-to-br from-[#1a1a1a] to-[#0f0f0f]',
+              'border border-white/10 hover:border-white/20',
+              'text-white transition-all duration-300',
+              'hover:shadow-lg hover:shadow-orange-500/20',
+              'hover:scale-110 active:scale-95'
+            )}
+          >
+            <ChevronLeft className="w-5 h-5" />
+          </button>
           <h1 className="text-3xl font-bold text-white">Top Songs</h1>
           <span className="text-sm text-gray-500 ml-auto">{songs.length} songs</span>
         </div>

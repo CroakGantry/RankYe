@@ -1,14 +1,10 @@
 import React, { useEffect, useRef, useMemo, useState, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
 import { albums } from '../../data/kanye-music';
 
-type RankKanyeHomeProps = {
-  onProceed: () => void;
-};
-
-export const RankKanyeHome = ({
-  onProceed
-}: RankKanyeHomeProps) => {
+export const RankKanyeHome = () => {
+  const navigate = useNavigate();
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
 
@@ -82,10 +78,9 @@ export const RankKanyeHome = ({
     stopAudio();
   }, [stopAudio]);
 
-  // Stop audio when proceeding
-  const handleProceed = () => {
+  const handleNavigate = (path: string) => {
     stopAudio();
-    onProceed();
+    navigate(path);
   };
 
   return <div className="min-h-screen bg-[#0f0f0f] flex items-center justify-center px-4">
@@ -233,38 +228,51 @@ export const RankKanyeHome = ({
             </motion.div>
           </motion.div>
 
-          {/* Proceed Button */}
-          <motion.button initial={{
-          opacity: 0,
-          y: 20
-        }} animate={isPlaying ? {
-          opacity: 1,
-          y: 0,
-          scale: [1, 1.006, 1]
-        } : {
-          opacity: 1,
-          y: 0,
-          scale: 1
-        }} transition={{
-          delay: 0.6,
-          duration: 2,
-          scale: {
-            duration: 2,
-            repeat: Infinity,
-            ease: "easeInOut"
-          }
-        }} onClick={handleProceed} className="group relative px-12 py-5 text-xl font-bold text-white rounded-xl overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-red-500/30">
-            {/* Gradient Background */}
-            <div className="absolute inset-0 bg-gradient-to-r from-red-700 via-orange-600 to-red-500 transition-all duration-300 group-hover:scale-110" />
-            
-            {/* Button Text */}
-            <span className="relative z-10 flex items-center gap-3">
-              Start Ranking
-              <svg className="w-6 h-6 transition-transform duration-300 group-hover:translate-x-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-              </svg>
-            </span>
-          </motion.button>
+          {/* Ranking Buttons */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={
+              isPlaying
+                ? { opacity: 1, y: 0, scale: [1, 1.006, 1] }
+                : { opacity: 1, y: 0, scale: 1 }
+            }
+            transition={{
+              delay: 0.6,
+              duration: 2,
+              scale: {
+                duration: 2,
+                repeat: Infinity,
+                ease: 'easeInOut',
+              },
+            }}
+            className="flex flex-col sm:flex-row items-center justify-center gap-4"
+          >
+            <button
+              onClick={() => handleNavigate('/rank/songs')}
+              className="group relative px-10 py-5 text-xl font-bold text-white rounded-xl overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-red-500/30 w-full sm:w-auto"
+            >
+              <div className="absolute inset-0 bg-gradient-to-r from-red-700 via-orange-600 to-red-500 transition-all duration-300 group-hover:scale-110" />
+              <span className="relative z-10 flex items-center justify-center gap-3">
+                Rank Songs
+                <svg className="w-6 h-6 transition-transform duration-300 group-hover:translate-x-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </span>
+            </button>
+
+            <button
+              onClick={() => handleNavigate('/rank/albums')}
+              className="group relative px-10 py-5 text-xl font-bold text-white rounded-xl overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-red-500/30 w-full sm:w-auto"
+            >
+              <div className="absolute inset-0 bg-gradient-to-r from-red-700 via-orange-600 to-red-500 transition-all duration-300 group-hover:scale-110" />
+              <span className="relative z-10 flex items-center justify-center gap-3">
+                Rank Albums
+                <svg className="w-6 h-6 transition-transform duration-300 group-hover:translate-x-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </span>
+            </button>
+          </motion.div>
         </motion.div>
       </div>
     </div>;
