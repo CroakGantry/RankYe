@@ -1,6 +1,7 @@
-import { useMemo, useState } from 'react';
+import { Routes, Route } from 'react-router-dom';
 import { Container, Theme } from './settings/types';
 import { SongRankingSystem } from './components/generated/SongRankingSystem';
+import { AlbumRankingSystem } from './components/generated/AlbumRankingSystem';
 import { RankKanyeHome } from './components/generated/RankKanyeHome';
 
 let theme: Theme = 'dark';
@@ -8,8 +9,6 @@ let theme: Theme = 'dark';
 let container: Container = 'none';
 
 function App() {
-  const [currentPage, setCurrentPage] = useState<'home' | 'ranking'>('home');
-
   function setTheme(theme: Theme) {
     if (theme === 'dark') {
       document.documentElement.classList.add('dark');
@@ -20,21 +19,22 @@ function App() {
 
   setTheme(theme);
 
-  const generatedComponent = useMemo(() => {
-    if (currentPage === 'home') {
-      return <RankKanyeHome onProceed={() => setCurrentPage('ranking')} />;
-    }
-    return <SongRankingSystem onBack={() => setCurrentPage('home')} />; // %EXPORT_STATEMENT%
-  }, [currentPage]);
+  const routes = (
+    <Routes>
+      <Route path="/" element={<RankKanyeHome />} />
+      <Route path="/rank/songs" element={<SongRankingSystem />} />
+      <Route path="/rank/albums" element={<AlbumRankingSystem />} />
+    </Routes>
+  );
 
   if (container === 'centered') {
     return (
       <div className="h-full w-full flex flex-col items-center justify-center">
-        {generatedComponent}
+        {routes}
       </div>
     );
   } else {
-    return generatedComponent;
+    return routes;
   }
 }
 

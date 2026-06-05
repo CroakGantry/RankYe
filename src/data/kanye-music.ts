@@ -400,5 +400,60 @@ export function getSongsFromAlbums(albumList: Album[] = albums): Song[] {
   return songs;
 }
 
-// Export default songs for the ranking system
 export const kanyeSongs = getSongsFromAlbums();
+
+export type RankableAlbum = {
+  id: string;
+  rank: number;
+  title: string;
+  year: number;
+  image: string;
+  trackCount: number;
+  metrics: {
+    lastWeek: number;
+    peak: number;
+    weeks: number;
+  };
+  change: 'up' | 'down' | 'same';
+};
+
+export function getRankableAlbums(albumList: Album[] = albums): RankableAlbum[] {
+  return albumList.map((album, index) => ({
+    id: album.id,
+    rank: index + 1,
+    title: album.title,
+    year: album.year,
+    image: album.artworkUrl,
+    trackCount: album.songs.length,
+    metrics: {
+      lastWeek: index + 1,
+      peak: index + 1,
+      weeks: 1,
+    },
+    change: 'same' as const,
+  }));
+}
+
+export const kanyeAlbums = getRankableAlbums();
+
+export function getRandomAlbumPreviewUrl(albumId: string): string | undefined {
+  const album = albums.find((a) => a.id === albumId);
+  if (!album) return undefined;
+
+  const songsWithPreviews = album.songs.filter((song) => song.previewUrl);
+  if (songsWithPreviews.length === 0) return undefined;
+
+  const randomSong =
+    songsWithPreviews[Math.floor(Math.random() * songsWithPreviews.length)];
+  return randomSong.previewUrl;
+}
+
+export function albumHasPreview(albumId: string): boolean {
+  const album = albums.find((a) => a.id === albumId);
+  return album?.songs.some((song) => song.previewUrl) ?? false;
+}
+
+export function getDecadeLabel(year: number): string {
+  const decadeStart = Math.floor(year / 10) * 10;
+  return `${decadeStart}s`;
+}
